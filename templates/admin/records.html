@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>奖惩信息管理</h1>
+<form method="post" class="grid-form">
+  <input name="student_no" placeholder="学号" required>
+  <select name="record_type"><option>奖励</option><option>处分</option></select>
+  <input name="name" placeholder="名称" required>
+  <input name="record_time" type="date" required>
+  <input name="reason" placeholder="原因">
+  <input name="organization" placeholder="单位">
+  <textarea name="content" placeholder="具体内容"></textarea>
+  <button type="submit">添加</button>
+</form>
+<table>
+  <thead><tr><th>学生</th><th>类型</th><th>名称</th><th>时间</th><th>原因</th><th>内容</th><th>单位</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for r in records %}
+    <tr>
+      <td>{{ r.student_no }} {{ r.student_name }}</td><td>{{ r.record_type }}</td><td>{{ r.name }}</td><td>{{ r.record_time }}</td><td>{{ r.reason }}</td><td>{{ r.content }}</td><td>{{ r.organization }}</td>
+      <td><form method="post" action="{{ url_for('admin_delete_record', record_id=r.record_id) }}" class="table-action"><button type="submit">删除</button></form></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

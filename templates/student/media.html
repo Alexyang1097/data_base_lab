@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>我的资料</h1>
+<form method="post" class="grid-form" enctype="multipart/form-data">
+  <select name="file_category" required>
+    <option>证件照</option>
+    <option>证明材料</option>
+    <option>图片</option>
+    <option>视频</option>
+    <option>文档</option>
+  </select>
+  <input name="description" placeholder="说明">
+  <input name="media_file" type="file" accept="image/*,video/*,.pdf,.doc,.docx" required>
+  <button type="submit">上传</button>
+</form>
+<table>
+  <thead><tr><th>类型</th><th>文件名</th><th>说明</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for f in files %}
+    <tr>
+      <td>{{ f.file_category }}</td><td>{{ f.original_name }}</td><td>{{ f.description or '-' }}</td><td>{{ f.file_size }}</td><td>{{ f.created_at }}</td>
+      <td>
+        <div class="file-actions">
+          <a class="link" href="{{ url_for('view_media', file_id=f.file_id) }}" target="_blank">查看</a>
+          <a class="link" href="{{ url_for('download_media', file_id=f.file_id) }}">下载</a>
+        </div>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">暂无资料文件</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

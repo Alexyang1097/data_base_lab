@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>学生信息管理</h1>
+<form method="get" class="inline-form">
+  <input name="keyword" placeholder="学号、姓名、专业或班级" value="{{ keyword }}">
+  <button type="submit">查询</button>
+</form>
+<section>
+  <h2>新增学生</h2>
+  <form method="post" class="grid-form">
+    <input name="student_no" placeholder="学号" required>
+    <input name="password" placeholder="初始密码" value="123456">
+    <input name="name" placeholder="姓名" required>
+    <select name="gender"><option>男</option><option>女</option></select>
+    <select name="class_id" required>
+      {% for c in class_options %}
+        <option value="{{ c.class_id }}">{{ c.college_name }} / {{ c.major_name }} / {{ c.class_name }}</option>
+      {% endfor %}
+    </select>
+    <input name="political_status" placeholder="政治面貌">
+    <input name="id_card" placeholder="身份证号" required>
+    <input name="native_place" placeholder="籍贯">
+    <input name="phone" placeholder="联系电话">
+    <input name="email" placeholder="邮箱">
+    <input name="address" placeholder="通讯地址">
+    <input name="enrollment_date" type="date" required>
+    <input name="school_years" type="number" min="1" max="8" placeholder="学制" required>
+    <button type="submit">添加</button>
+  </form>
+</section>
+<h2>学生列表</h2>
+<table>
+  <thead><tr><th>学号</th><th>信息维护</th></tr></thead>
+  <tbody>
+  {% for s in students %}
+    <tr>
+      <td>{{ s.student_no }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin_update_student', student_no=s.student_no) }}" class="row-form">
+          <input name="name" value="{{ s.name }}" required>
+          <select name="gender"><option {% if s.gender=='男' %}selected{% endif %}>男</option><option {% if s.gender=='女' %}selected{% endif %}>女</option></select>
+          <select name="class_id" required>
+            {% for c in class_options %}
+              <option value="{{ c.class_id }}" {% if c.class_id == s.class_id %}selected{% endif %}>{{ c.college_name }} / {{ c.major_name }} / {{ c.class_name }}</option>
+            {% endfor %}
+          </select>
+          <input name="phone" value="{{ s.phone or '' }}" placeholder="电话">
+          <input name="email" value="{{ s.email or '' }}" placeholder="邮箱">
+          <input name="address" value="{{ s.address or '' }}" placeholder="地址">
+          <button type="submit">保存</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

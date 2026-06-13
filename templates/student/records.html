@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>奖惩信息</h1>
+<table>
+  <thead><tr><th>类型</th><th>名称</th><th>时间</th><th>原因</th><th>内容</th><th>单位</th></tr></thead>
+  <tbody>
+  {% for r in records %}
+    <tr><td>{{ r.record_type }}</td><td>{{ r.name }}</td><td>{{ r.record_time }}</td><td>{{ r.reason }}</td><td>{{ r.content }}</td><td>{{ r.organization }}</td></tr>
+  {% else %}
+    <tr><td colspan="6">暂无记录</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

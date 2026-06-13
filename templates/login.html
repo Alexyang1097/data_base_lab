@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="login-panel">
+  <h1>登录</h1>
+  <form method="post" class="form">
+    <label>账号
+      <input name="account" required autofocus>
+    </label>
+    <label>密码
+      <input name="password" type="password" required>
+    </label>
+    <button type="submit">进入系统</button>
+  </form>
+  <p class="muted">学生示例：20230001 / 123456；管理员：admin / admin123</p>
+</section>
+{% endblock %}

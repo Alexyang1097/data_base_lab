@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>文件管理</h1>
+<form method="get" class="inline-form">
+  <select name="owner_type">
+    <option value="">全部归属</option>
+    <option value="student_profile" {% if owner_type=='student_profile' %}selected{% endif %}>学生资料</option>
+    <option value="transfer_application" {% if owner_type=='transfer_application' %}selected{% endif %}>转专业申请</option>
+    <option value="exam_appointment" {% if owner_type=='exam_appointment' %}selected{% endif %}>体检预约</option>
+    <option value="course" {% if owner_type=='course' %}selected{% endif %}>课程</option>
+    <option value="system" {% if owner_type=='system' %}selected{% endif %}>系统</option>
+  </select>
+  <select name="file_category">
+    <option value="">全部类型</option>
+    {% for c in ['证件照', '证明材料', '转专业材料', '体检报告', '图片', '视频', '文档'] %}
+      <option value="{{ c }}" {% if file_category==c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">筛选</button>
+</form>
+<table>
+  <thead><tr><th>ID</th><th>归属</th><th>类型</th><th>文件名</th><th>上传者</th><th>大小</th><th>时间</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for f in files %}
+    <tr>
+      <td>{{ f.file_id }}</td><td>{{ f.owner_type }} #{{ f.owner_id }}</td><td>{{ f.file_category }}</td><td>{{ f.original_name }}</td><td>{{ f.uploader_account }}</td><td>{{ f.file_size }}</td><td>{{ f.created_at }}</td>
+      <td>
+        <div class="file-actions">
+          <a class="link" href="{{ url_for('view_media', file_id=f.file_id) }}" target="_blank">查看</a>
+          <a class="link" href="{{ url_for('download_media', file_id=f.file_id) }}">下载</a>
+        </div>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8">暂无文件</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

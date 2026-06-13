@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>转专业申请管理</h1>
+<table>
+  <thead><tr><th>学生</th><th>学院</th><th>原专业</th><th>申请专业</th><th>理由</th><th>成绩</th><th>附件</th><th>时间</th><th>审核</th></tr></thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td>{{ a.student_no }} {{ a.name }}</td><td>{{ a.college }}</td><td>{{ a.old_major }}</td><td>{{ a.target_major }}</td><td>{{ a.reason }}</td><td>{{ a.related_grades }}</td>
+      <td>
+        {% for f in transfer_files.get(a.application_id, []) %}
+          <div class="file-actions">
+            <span>{{ f.original_name }}</span>
+            <a class="link" href="{{ url_for('view_media', file_id=f.file_id) }}" target="_blank">查看</a>
+            <a class="link" href="{{ url_for('download_media', file_id=f.file_id) }}">下载</a>
+          </div>
+        {% else %}
+          -
+        {% endfor %}
+      </td>
+      <td>{{ a.apply_time }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin_review_transfer', application_id=a.application_id) }}" class="row-form slim">
+          <select name="review_status">
+            <option {% if a.review_status=='待审核' %}selected{% endif %}>待审核</option>
+            <option {% if a.review_status=='通过' %}selected{% endif %}>通过</option>
+            <option {% if a.review_status=='驳回' %}selected{% endif %}>驳回</option>
+          </select>
+          <input name="review_opinion" value="{{ a.review_opinion or '' }}" placeholder="审核意见">
+          <button type="submit">保存</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="9">暂无申请</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

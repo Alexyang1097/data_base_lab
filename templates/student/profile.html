@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>个人基本信息</h1>
+<div class="two-col">
+  <section>
+    <h2>核心信息</h2>
+    <table>
+      <tr><th>学号</th><td>{{ student.student_no }}</td></tr>
+      <tr><th>姓名</th><td>{{ student.name }}</td></tr>
+      <tr><th>性别</th><td>{{ student.gender }}</td></tr>
+      <tr><th>学院</th><td>{{ student.college }}</td></tr>
+      <tr><th>专业</th><td>{{ student.major }}</td></tr>
+      <tr><th>班级</th><td>{{ student.class_name }}</td></tr>
+      <tr><th>政治面貌</th><td>{{ student.political_status }}</td></tr>
+      <tr><th>身份证号</th><td>{{ student.id_card }}</td></tr>
+      <tr><th>籍贯</th><td>{{ student.native_place }}</td></tr>
+      <tr><th>入学时间</th><td>{{ student.enrollment_date }}</td></tr>
+      <tr><th>学制</th><td>{{ student.school_years }} 年</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>可修改信息</h2>
+    <form method="post" class="form">
+      <label>联系电话<input name="phone" value="{{ student.phone or '' }}"></label>
+      <label>邮箱<input name="email" type="email" value="{{ student.email or '' }}"></label>
+      <label>通讯地址<textarea name="address">{{ student.address or '' }}</textarea></label>
+      <button type="submit">保存</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

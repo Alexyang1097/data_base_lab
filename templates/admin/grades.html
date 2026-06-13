@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>成绩管理</h1>
+<form method="post" class="grid-form">
+  <input name="student_no" placeholder="学号" required>
+  <input name="course_no" placeholder="课程号" required>
+  <input name="score" type="number" min="0" max="100" step="0.01" placeholder="成绩" required>
+  <input name="term" placeholder="学期" required>
+  <button type="submit">录入/修改</button>
+</form>
+<table>
+  <thead><tr><th>学号</th><th>姓名</th><th>课程号</th><th>课程名</th><th>成绩</th><th>学分</th><th>学期</th></tr></thead>
+  <tbody>
+  {% for g in grades %}
+    <tr><td>{{ g.student_no }}</td><td>{{ g.name }}</td><td>{{ g.course_no }}</td><td>{{ g.course_name }}</td><td>{{ g.score }}</td><td>{{ g.credit }}</td><td>{{ g.term }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>转专业申请</h1>
+<section>
+  <h2>提交申请</h2>
+  <form method="post" class="form compact" enctype="multipart/form-data">
+    <label>原专业<input value="{{ student.major }}" disabled></label>
+    <label>申请专业
+      <select name="target_major_id" required>
+        {% for m in target_majors %}
+          <option value="{{ m.major_id }}">{{ m.major_name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>相关成绩<input name="related_grades" placeholder="如：数据库原理 92"></label>
+    <label>申请附件<input name="materials" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"></label>
+    <label>申请理由<textarea name="reason" required></textarea></label>
+    <button type="submit">提交申请</button>
+  </form>
+</section>
+<h2>历史申请</h2>
+<table>
+  <thead><tr><th>原专业</th><th>申请专业</th><th>理由</th><th>成绩</th><th>附件</th><th>时间</th><th>状态</th><th>意见</th></tr></thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td>{{ a.old_major }}</td><td>{{ a.target_major }}</td><td>{{ a.reason }}</td><td>{{ a.related_grades }}</td>
+      <td>
+        {% for f in transfer_files.get(a.application_id, []) %}
+          <div class="file-actions">
+            <span>{{ f.original_name }}</span>
+            <a class="link" href="{{ url_for('view_media', file_id=f.file_id) }}" target="_blank">查看</a>
+            <a class="link" href="{{ url_for('download_media', file_id=f.file_id) }}">下载</a>
+          </div>
+        {% else %}
+          -
+        {% endfor %}
+      </td>
+      <td>{{ a.apply_time }}</td><td>{{ a.review_status }}</td><td>{{ a.review_opinion or '-' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8">暂无申请</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

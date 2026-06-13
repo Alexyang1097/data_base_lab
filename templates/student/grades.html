@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>成绩单</h1>
+<table>
+  <thead><tr><th>课程号</th><th>课程名</th><th>成绩</th><th>学分</th><th>修读学期</th></tr></thead>
+  <tbody>
+  {% for g in grades %}
+    <tr><td>{{ g.course_no }}</td><td>{{ g.course_name }}</td><td>{{ g.score }}</td><td>{{ g.credit }}</td><td>{{ g.term }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">暂无成绩</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

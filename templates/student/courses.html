@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>课程计划</h1>
+<form method="get" class="inline-form">
+  <input name="keyword" placeholder="课程号或课程名" value="{{ keyword }}">
+  <input name="term" placeholder="学期" value="{{ term }}">
+  <button type="submit">检索</button>
+</form>
+<h2>可选课程</h2>
+<table>
+  <thead><tr><th>课程号</th><th>课程名</th><th>学分</th><th>学时</th><th>学院</th><th>学期</th><th>先修课程</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for c in courses %}
+    <tr>
+      <td>{{ c.course_no }}</td><td>{{ c.course_name }}</td><td>{{ c.credit }}</td><td>{{ c.hours }}</td><td>{{ c.college }}</td><td>{{ c.term }}</td><td>{{ c.prerequisite or '-' }}</td>
+      <td>
+        <form method="post" class="table-action">
+          <input type="hidden" name="course_no" value="{{ c.course_no }}">
+          <input type="hidden" name="term" value="{{ c.term }}">
+          <button type="submit">加入</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>我的课程计划</h2>
+<table>
+  <thead><tr><th>课程号</th><th>课程名</th><th>学分</th><th>学期</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for p in plans %}
+    <tr>
+      <td>{{ p.course_no }}</td><td>{{ p.course_name }}</td><td>{{ p.credit }}</td><td>{{ p.term }}</td>
+      <td><form method="post" action="{{ url_for('student_delete_plan', plan_id=p.plan_id) }}" class="table-action"><button type="submit">删除</button></form></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">暂无课程计划</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

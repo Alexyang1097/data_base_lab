@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>体检管理</h1>
+<h2>可预约体检时段</h2>
+<table>
+  <thead><tr><th>时间</th><th>地点</th><th>注意事项</th><th>容量</th><th>已预约</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for s in slots %}
+    <tr>
+      <td>{{ s.exam_time }}</td><td>{{ s.location }}</td><td>{{ s.notes }}</td><td>{{ s.capacity }}</td><td>{{ s.booked_count }}</td>
+      <td>
+        {% if s.booked_count < s.capacity %}
+          <form method="post" class="table-action">
+            <input type="hidden" name="action" value="book">
+            <input type="hidden" name="slot_id" value="{{ s.slot_id }}">
+            <button type="submit">预约</button>
+          </form>
+        {% else %}
+          已约满
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">暂无可预约时段</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>我的体检预约</h2>
+<table>
+  <thead><tr><th>时间</th><th>地点</th><th>状态</th><th>结果摘要</th><th>体检报告</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.exam_time }}</td><td>{{ a.location }}</td><td>{{ a.appointment_status }}</td><td>{{ a.result_summary or '-' }}</td>
+      <td>
+        {% for f in exam_files.get(a.appointment_id, []) %}
+          <div class="file-actions">
+            <span>{{ f.original_name }}</span>
+            <a class="link" href="{{ url_for('view_media', file_id=f.file_id) }}" target="_blank">在线查看</a>
+            <a class="link" href="{{ url_for('download_media', file_id=f.file_id) }}">下载</a>
+          </div>
+        {% else %}
+          -
+        {% endfor %}
+      </td>
+      <td>
+        {% if a.appointment_status == '已预约' %}
+          <form method="post" class="table-action">
+            <input type="hidden" name="action" value="cancel">
+            <input type="hidden" name="appointment_id" value="{{ a.appointment_id }}">
+            <button type="submit">取消</button>
+          </form>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">暂无预约记录</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>课程信息管理</h1>
+<form method="post" class="grid-form">
+  <input name="course_no" placeholder="课程号" required>
+  <input name="course_name" placeholder="课程名" required>
+  <input name="credit" type="number" min="0" step="0.5" placeholder="学分" required>
+  <input name="hours" type="number" min="1" placeholder="学时" required>
+  <select name="college_id" required>
+    {% for college in colleges %}
+      <option value="{{ college.college_id }}">{{ college.college_name }}</option>
+    {% endfor %}
+  </select>
+  <input name="term" placeholder="开课学期" required>
+  <input name="prerequisite" placeholder="先修课程">
+  <button type="submit">保存课程</button>
+</form>
+<table>
+  <thead><tr><th>课程号</th><th>课程名</th><th>学分</th><th>学时</th><th>学院</th><th>学期</th><th>先修课程</th></tr></thead>
+  <tbody>
+  {% for c in courses %}
+    <tr><td>{{ c.course_no }}</td><td>{{ c.course_name }}</td><td>{{ c.credit }}</td><td>{{ c.hours }}</td><td>{{ c.college }}</td><td>{{ c.term }}</td><td>{{ c.prerequisite or '-' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

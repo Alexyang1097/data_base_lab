@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>学生首页</h1>
+<section class="summary-grid">
+  <div><strong>{{ student.name }}</strong><span>{{ student.student_no }}</span></div>
+  <div><strong>{{ student.college }}</strong><span>{{ student.major }}</span></div>
+  <div><strong>{{ student.class_name }}</strong><span>{{ student.enrollment_date }} 入学</span></div>
+</section>
+{% endblock %}

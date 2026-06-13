@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>管理员首页</h1>
+<section class="summary-grid">
+  <div><strong>{{ stats.students }}</strong><span>学生数</span></div>
+  <div><strong>{{ stats.courses }}</strong><span>课程数</span></div>
+  <div><strong>{{ stats.pending }}</strong><span>待审核转专业申请</span></div>
+</section>
+{% endblock %}
